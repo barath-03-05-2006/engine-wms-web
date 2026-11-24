@@ -76,9 +76,11 @@ export default function Login() {
 
         {error && <p className="form-error" role="alert">{error}</p>}
         <button className="btn primary wide" disabled={busy}>⏻ {busy ? 'SIGNING IN…' : 'LOGIN TO SYSTEM'}</button>
-        <button type="button" className="demo-link" onClick={() => { setUsername(DEMO[role][0]); setPassword(DEMO[role][1]); }}>
-          Fill demo credentials for this role
-        </button>
+        {import.meta.env.DEV && (
+          <button type="button" className="demo-link" onClick={() => { setUsername(DEMO[role][0]); setPassword(DEMO[role][1]); }}>
+            Fill demo credentials for this role
+          </button>
+        )}
       </form>
     </div>
   );
